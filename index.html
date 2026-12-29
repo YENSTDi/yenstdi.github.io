@@ -283,6 +283,8 @@
       animation: flow-dash 1.2s linear infinite;
     }
     @keyframes flow-dash { to { stroke-dashoffset: -12; } }
+    .arch-figure svg .vpc { fill: none; stroke: rgba(255, 255, 255, 0.26); stroke-width: 1.4; stroke-dasharray: 3 4; }
+    .arch-figure svg .vpc-label { text-anchor: start; font-size: 13px; font-weight: 500; fill: #98a2b3; }
     .arch-caption {
       margin-top: 14px;
       padding-top: 12px;
@@ -290,7 +292,7 @@
       color: #cbd5e1;
       font-size: 13.5px;
       line-height: 1.55;
-      min-height: 44px;
+      min-height: 78px;
     }
     .arch-caption strong { color: var(--mint); font-weight: 700; }
 
@@ -346,6 +348,17 @@
     h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
 
     /* Representative Projects */
+    .feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px clamp(32px, 5vw, 72px);
+      align-items: center;
+      border-top: 1.5px solid var(--ink);
+      padding: 28px 0 48px;
+    }
+    .feature h3 { font-size: clamp(22px, 2.2vw, 28px); }
+    .feature .by { color: var(--mute); font-size: 13.5px; margin-top: 6px; font-weight: 500; }
+    .feature .desc { margin-top: 12px; }
     .work {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -575,12 +588,17 @@
 
     @media (max-width: 900px) {
       .topnav { display: none; }
-      header.hero, .work, .repo, .two, .job, .more-body { grid-template-columns: minmax(0, 1fr); }
+      header.hero, .feature, .work, .repo, .two, .job, .more-body { grid-template-columns: minmax(0, 1fr); }
       .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .arch-figure { max-width: 520px; }
       dl > div { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 520px) {
+      .arch-figure { padding: 14px 10px; }
+      .arch-caption { margin-inline: 6px; }
+      .arch-figure svg { font-size: 20px; }
+      .arch-figure svg .s { font-size: 17px; }
+      .arch-figure svg .vpc-label { font-size: 13px; }
       .metrics-strip { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     }
     @media print {
@@ -627,48 +645,78 @@
     </div>
 
     <figure class="arch-figure">
-      <svg viewBox="0 0 460 440" role="img" aria-label="AI 小精靈平台架構：求職者端與企業端經由 API Gateway、ALB、Lambda 進入 LLM Agent，再使用 OpenSearch 向量檢索與 MCP">
-        <path d="M110 74V118M350 74V118M230 182V226M230 304V336H110V362M230 336H350V362" />
+      <svg viewBox="0 0 460 540" role="group" aria-label="用 AWS 雲端架構介紹顏碩均：需求從 API Gateway 進來，經 ALB 分配到 LLM 應用、模型訓練與後端部署，背後是作品、經歷與知識，成效由 CloudWatch 呈現">
+        <rect class="vpc" x="8" y="80" width="444" height="452" rx="10" />
+        <text class="vpc-label" x="24" y="100">AWS Cloud / VPC</text>
+        <path d="M230 56V68H156V110M304 138H288M156 166V190M230 258V290M88 290V274H372V290M88 348V378M230 348V378M372 348V378M230 436V466M88 436V451H372V436" />
 
-        <g class="node-group" tabindex="0" role="button" data-title="求職者端" data-note="提供自然語言找職缺、履歷健檢與個人化職涯規劃互動介面。">
-          <rect class="node-box" x="10" y="10" width="200" height="64" />
-          <text x="110" y="37">求職者端</text>
-          <text class="s" x="110" y="60">找職缺、職涯規劃</text>
+        <g class="node-group" tabindex="0" role="button" data-title="你" data-note="想把 LLM 用進產品、把服務搬上 AWS，或是在找 AI 工程師，都從這裡進來。">
+          <rect class="node-box" x="130" y="4" width="200" height="52" />
+          <text x="230" y="26">你</text>
+          <text class="s" x="230" y="48">有 AI 需求的團隊</text>
         </g>
 
-        <g class="node-group" tabindex="0" role="button" data-title="企業端" data-note="協助企業 HR 透過對話式條件精準搜尋與媒合潛在候選人。">
-          <rect class="node-box" x="250" y="10" width="200" height="64" />
-          <text x="350" y="37">企業端</text>
-          <text class="s" x="350" y="60">人才搜尋與配對</text>
+        <g class="node-group" tabindex="0" role="button" data-title="聯絡我（API Gateway）" data-note="所有請求的入口：Email、LinkedIn、GitHub，連結都在這一頁。">
+          <rect class="node-box" x="24" y="110" width="264" height="56" />
+          <text x="156" y="134">聯絡我</text>
+          <text class="s" x="156" y="156">API Gateway</text>
         </g>
 
-        <g class="node-group" tabindex="0" role="button" data-title="AWS 雲端入口層" data-note="以 API Gateway、ALB 與 Lambda 建構高可用多租戶架構，彈性承載尖峰流量。">
-          <rect class="node-box" x="10" y="118" width="440" height="64" />
-          <text x="230" y="145">API Gateway、ALB、Lambda</text>
-          <text class="s" x="230" y="168">多租戶 AWS 雲端架構</text>
+        <g class="node-group" tabindex="0" role="button" data-title="證照（IAM）" data-note="身分已驗證：AWS Solutions Architect – Associate、AI Practitioner、Cloud Practitioner。">
+          <rect class="node-box" x="304" y="110" width="132" height="56" />
+          <text x="370" y="134">證照</text>
+          <text class="s" x="370" y="156">IAM</text>
         </g>
 
-        <g class="node-group is-active" tabindex="0" role="button" data-title="LLM Agent 核心" data-note="負責多輪對話狀態管理、意圖判斷與工具呼叫排程，串接檢索與外部服務。">
-          <rect class="node-box accent" x="70" y="226" width="320" height="78" />
-          <text class="d" x="230" y="260" font-size="22">LLM Agent</text>
-          <text class="d s" x="230" y="285">多輪對話與知識庫問答</text>
+        <g class="node-group is-active" tabindex="0" role="button" data-title="顏碩均（ALB）" data-note="看懂需求，分配到對的能力。現任華電聯網研發副理，專注把 LLM 應用做到正式上線。">
+          <rect class="node-box accent" x="24" y="190" width="412" height="68" />
+          <text class="d" x="230" y="221" font-size="22">顏碩均 · AI 工程師</text>
+          <text class="d s" x="230" y="243">ALB：把需求分配到對的能力</text>
         </g>
 
-        <g class="node-group" tabindex="0" role="button" data-title="OpenSearch 向量檢索" data-note="結合語意向量與關鍵字混合檢索（RAG），精準召回職缺與企業知識文件。">
-          <rect class="node-box" x="10" y="362" width="200" height="68" />
-          <text x="110" y="391">OpenSearch</text>
-          <text class="s" x="110" y="414">RAG 向量檢索</text>
+        <g class="node-group" tabindex="0" role="button" data-title="LLM 應用（Lambda）" data-note="RAG、AI Agent、MCP、LangGraph。做過 Chatbot SaaS 平台、多機器人協作與資安根因分析助理。">
+          <rect class="node-box" x="24" y="290" width="128" height="58" />
+          <text x="88" y="315">LLM 應用</text>
+          <text class="s" x="88" y="337">Lambda</text>
         </g>
 
-        <g class="node-group" tabindex="0" role="button" data-title="MCP 工具協定" data-note="以 Model Context Protocol 標準化串接內部 API、查詢工具與業務服務。">
-          <rect class="node-box" x="250" y="362" width="200" height="68" />
-          <text x="350" y="391">MCP</text>
-          <text class="s" x="350" y="414">連接工具與服務</text>
+        <g class="node-group" tabindex="0" role="button" data-title="模型訓練（SageMaker）" data-note="SFT、DPO、NER、Text Classification、Recommendation Systems。">
+          <rect class="node-box" x="166" y="290" width="128" height="58" />
+          <text x="230" y="315">模型訓練</text>
+          <text class="s" x="230" y="337">SageMaker</text>
+        </g>
+
+        <g class="node-group" tabindex="0" role="button" data-title="後端部署（ECS）" data-note="Python、FastAPI、Django，以 Docker、Terraform 與 CI/CD 部署上線。">
+          <rect class="node-box" x="308" y="290" width="128" height="58" />
+          <text x="372" y="315">後端部署</text>
+          <text class="s" x="372" y="337">ECS</text>
+        </g>
+
+        <g class="node-group" tabindex="0" role="button" data-title="專案作品（S3）" data-note="智慧維運平台、AI 小精靈、PDF 履歷解析、職缺自動匯入，詳見下方代表專案。">
+          <rect class="node-box" x="24" y="378" width="128" height="58" />
+          <text x="88" y="403">專案作品</text>
+          <text class="s" x="88" y="425">S3</text>
+        </g>
+
+        <g class="node-group" tabindex="0" role="button" data-title="工作經歷（RDS）" data-note="2022 年起持續寫入：接案、1111 人力銀行、天賦人工智慧、華電聯網。">
+          <rect class="node-box" x="166" y="378" width="128" height="58" />
+          <text x="230" y="403">工作經歷</text>
+          <text class="s" x="230" y="425">RDS</text>
+        </g>
+
+        <g class="node-group" tabindex="0" role="button" data-title="領域知識（OpenSearch）" data-note="資訊管理碩士，論文研究小樣本文本標註；AWS Summit 與 GenAI Day 案例分享講師。">
+          <rect class="node-box" x="308" y="378" width="128" height="58" />
+          <text x="372" y="403">領域知識</text>
+          <text class="s" x="372" y="425">OpenSearch</text>
+        </g>
+
+        <g class="node-group" tabindex="0" role="button" data-title="成效（CloudWatch）" data-note="AI 小精靈每日逾 1,000 名活躍用戶、PDF 履歷擷取正確率 95%、32 類文本分類驗證準確度 98.33%。">
+          <rect class="node-box" x="24" y="466" width="412" height="56" />
+          <text x="230" y="490">1,000+ 日活躍　·　95%　·　98.33%</text>
+          <text class="s" x="230" y="512">CloudWatch：上線後的成效</text>
         </g>
       </svg>
-      <figcaption class="arch-caption" id="archCaption">
-        <strong>AI 小精靈 Chatbot SaaS 平台</strong>：每日服務逾 1,000 名活躍用戶（點擊或懸停各節點可查看架構職責）。
-      </figcaption>
+      <figcaption class="arch-caption" aria-live="polite"><strong>顏碩均（ALB）</strong>：看懂需求，分配到對的能力。現任華電聯網研發副理，專注把 LLM 應用做到正式上線。點各元件看說明。</figcaption>
     </figure>
   </header>
 
@@ -699,6 +747,61 @@
         <h2>代表專案</h2>
         <span class="sec-note">從模型設計到生產環境上線的系統實作</span>
       </div>
+      <article class="feature">
+        <div>
+          <h3>AI 小精靈 Chatbot SaaS 平台</h3>
+          <p class="by">1111 人力銀行</p>
+          <p class="desc">求職者用聊天找職缺、問職涯，企業用聊天找人才。以 AWS 雲端架構支援多租戶，整合 RAG 向量檢索與 MCP。</p>
+          <div class="big-stat">
+            <strong class="big">1,000+</strong>
+            <span>每日活躍用戶</span>
+          </div>
+        </div>
+      <figure class="arch-figure">
+        <svg viewBox="0 0 460 440" role="img" aria-label="AI 小精靈平台架構：求職者端與企業端經由 API Gateway、ALB、Lambda 進入 LLM Agent，再使用 OpenSearch 向量檢索與 MCP">
+          <path d="M110 74V118M350 74V118M230 182V226M230 304V336H110V362M230 336H350V362" />
+
+          <g class="node-group" tabindex="0" role="button" data-title="求職者端" data-note="提供自然語言找職缺、履歷健檢與個人化職涯規劃互動介面。">
+            <rect class="node-box" x="10" y="10" width="200" height="64" />
+            <text x="110" y="37">求職者端</text>
+            <text class="s" x="110" y="60">找職缺、職涯規劃</text>
+          </g>
+
+          <g class="node-group" tabindex="0" role="button" data-title="企業端" data-note="協助企業 HR 透過對話式條件精準搜尋與媒合潛在候選人。">
+            <rect class="node-box" x="250" y="10" width="200" height="64" />
+            <text x="350" y="37">企業端</text>
+            <text class="s" x="350" y="60">人才搜尋與配對</text>
+          </g>
+
+          <g class="node-group" tabindex="0" role="button" data-title="AWS 雲端入口層" data-note="以 API Gateway、ALB 與 Lambda 建構高可用多租戶架構，彈性承載尖峰流量。">
+            <rect class="node-box" x="10" y="118" width="440" height="64" />
+            <text x="230" y="145">API Gateway、ALB、Lambda</text>
+            <text class="s" x="230" y="168">多租戶 AWS 雲端架構</text>
+          </g>
+
+          <g class="node-group is-active" tabindex="0" role="button" data-title="LLM Agent 核心" data-note="負責多輪對話狀態管理、意圖判斷與工具呼叫排程，串接檢索與外部服務。">
+            <rect class="node-box accent" x="70" y="226" width="320" height="78" />
+            <text class="d" x="230" y="260" font-size="22">LLM Agent</text>
+            <text class="d s" x="230" y="285">多輪對話與知識庫問答</text>
+          </g>
+
+          <g class="node-group" tabindex="0" role="button" data-title="OpenSearch 向量檢索" data-note="結合語意向量與關鍵字混合檢索（RAG），精準召回職缺與企業知識文件。">
+            <rect class="node-box" x="10" y="362" width="200" height="68" />
+            <text x="110" y="391">OpenSearch</text>
+            <text class="s" x="110" y="414">RAG 向量檢索</text>
+          </g>
+
+          <g class="node-group" tabindex="0" role="button" data-title="MCP 工具協定" data-note="以 Model Context Protocol 標準化串接內部 API、查詢工具與業務服務。">
+            <rect class="node-box" x="250" y="362" width="200" height="68" />
+            <text x="350" y="391">MCP</text>
+            <text class="s" x="350" y="414">連接工具與服務</text>
+          </g>
+        </svg>
+        <figcaption class="arch-caption">
+          <strong>AI 小精靈 Chatbot SaaS 平台</strong>：每日服務逾 1,000 名活躍用戶（點擊或懸停各節點可查看架構職責）。
+        </figcaption>
+      </figure>
+      </article>
       <div class="work">
         <article>
           <h3>智慧維運平台與 AI 維運模組</h3>
@@ -1059,8 +1162,9 @@
       });
 
       // 2. Interactive architecture diagram node inspection
-      var nodes = document.querySelectorAll('.arch-figure .node-group');
-      var caption = document.getElementById('archCaption');
+      document.querySelectorAll('.arch-figure').forEach(function (figure) {
+      var nodes = figure.querySelectorAll('.node-group');
+      var caption = figure.querySelector('.arch-caption');
       function selectNode(node) {
         nodes.forEach(function (n) { n.classList.remove('is-active'); });
         node.classList.add('is-active');
@@ -1081,6 +1185,7 @@
             selectNode(node);
           }
         });
+      });
       });
     })();
   </script>
