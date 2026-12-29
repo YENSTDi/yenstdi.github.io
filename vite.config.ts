@@ -4,6 +4,23 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+// Automatically discover root index.html + any React/interactive apps in apps/*/index.html
+function discoverHtmlEntries(rootDir: string): Record<string, string> {
+  const entries: Record<string, string> = {
+    main: path.resolve(rootDir, 'index.html'),
+  };
+  const appsDir = path.resolve(rootDir, 'apps');
+  if (fs.existsSync(appsDir)) {
+    for (const dirName of fs.readdirSync(appsDir)) {
+      const candidate = path.join(appsDir, dirName, 'index.html');
+      if (fs.existsSync(candidate)) {
+        entries[`app_${dirName}`] = candidate;
+      }
+    }
+  }
+  return entries;
+}
+
 export default defineConfig(() => {
   return {
     base: './',
@@ -38,6 +55,11 @@ export default defineConfig(() => {
       dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(__dirname, '.'),
+      },
+    },
+    build: {
+      rollupOptions: {
+        input: discoverHtmlEntries(__dirname),
       },
     },
     server: {

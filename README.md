@@ -1,53 +1,45 @@
-# 顏碩均 Ryan Yen｜個人履歷與作品展示
+# 顏碩均 Ryan Yen｜個人入口主站與作品架構
 
-線上網址：**https://yenstdi.github.io/**
+本儲存庫採用**單一入口頁、雙平台分工**架構：
 
-本儲存庫將「**GitHub Pages 純靜態個人主站**」與「**Google Cloud Run 動態作品目錄**」分層管理，並保留根目錄的 Vite 建置設定以支援雲端預覽與開發。
+- **https://yenstdi.github.io/** → 直接讀取根目錄 `index.html`（GitHub Pages 分支部署，無需 CI/CD）
+- **https://ryanai.ai.studio/** → 根目錄同樣呈現 `index.html`，同時承載所有需要編譯或動態執行的互動作品（`apps/*`）
 
 ---
 
-## 專案目錄結構
+## 檔案架構總覽
 
 ```text
 .
-├── index.html                           # 個人履歷與作品展示靜態首頁（GitHub Pages 主站）
-├── favicon.ico                          # 網站分頁圖示
-├── demos/                               # （選用）純靜態前端作品頁，自動部署至 /demos/...
-├── cloudrun/                            # Google Cloud Run 動態後端 / AI 作品集中目錄
-│   └── README.md                        # Cloud Run 子專案結構與部署指南
-├── .github/workflows/deploy-pages.yml   # GitHub Pages 靜態自動部署工作流程
-├── README.md                            # 專案架構與部署說明
-├── package.json                         # Vite 開發預覽與打包腳本（環境運作所需，不上傳至 Pages）
-├── vite.config.ts                       # Vite 建置與預覽伺服器設定
-├── tsconfig.json                        # TypeScript 檢查設定
-├── bun.lock                             # 套件鎖定檔
-└── metadata.json                        # 工作區中繼資料設定
+├── index.html                 # 雙平台共用的個人履歷與作品入口頁（純靜態、零相依）
+├── favicon.ico                # 網站分頁圖示
+├── apps/                      # React / TypeScript 互動作品（由 ryanai.ai.studio 自動編譯上線）
+│   └── README.md              # 新增互動作品與入口連結規範
+├── cloudrun/                  # 獨立容器化後端 / Python / AI 服務（手動部署至 Google Cloud Run）
+│   └── README.md              # Cloud Run 子專案結構與部署指令
+├── README.md                  # 專案總覽與架構說明
+├── package.json               # Vite / React 建置與預覽環境設定（ryanai.ai.studio 使用）
+├── vite.config.ts             # 自動掃描 index.html 與 apps/*/index.html 多頁打包設定
+├── tsconfig.json              # TypeScript 檢查設定
+├── bun.lock                   # 套件鎖定檔
+└── metadata.json              # ryanai.ai.studio 網站標題、描述與發佈中繼資料
 ```
 
 ---
 
-## 兩套部署架構區隔
+## 平台分工與更新方式
 
-### 1. GitHub Pages（純靜態主站與前端展示）
+| 類型 | 存放位置 | 託管網址 | 更新方式 |
+| --- | --- | --- | --- |
+| 個人入口主站（純靜態 HTML） | `index.html` | `https://yenstdi.github.io/` 與 `https://ryanai.ai.studio/` | 推到 GitHub 即自動更新 `yenstdi.github.io`；按 Publish 同步 `ryanai.ai.studio` |
+| React / 互動視覺化作品 | `apps/<name>/` | `https://ryanai.ai.studio/apps/<name>/` | 於 AI Studio 按 **Publish** 建置上線 |
+| 獨立後端 / API / LLM 服務 | `cloudrun/<name>/` | 自訂 Cloud Run 服務網址（`*.run.app`） | 依 `cloudrun/README.md` 執行 `gcloud run deploy` |
 
-- **涵蓋檔案**：`index.html`、`favicon.ico`、以及選用的 `demos/`。
-- **適用情境**：個人簡介、履歷與不依賴後端伺服器／機密金鑰的純前端作品。
-- **部署機制**：推送至 `main` 或 `master` 分支後，`.github/workflows/deploy-pages.yml` 只會複製上述靜態檔案發佈至 `https://yenstdi.github.io/`，完全不執行 `npm install`，也不會把 `cloudrun/` 或根目錄設定檔暴露至靜態站。
-- **GitHub 設定**：於儲存庫 **Settings → Pages → Source** 選擇 **GitHub Actions**。
+### GitHub Pages 設定（無需 CI/CD）
 
-### 2. Google Cloud Run（動態後端與 AI 應用展示）
+在 GitHub 儲存庫 **Settings → Pages → Build and deployment → Source** 選擇：
+- **Deploy from a branch** → Branch 選 **`main`**、Folder 選 **`/ (root)`**
 
-- **涵蓋目錄**：`cloudrun/<project-name>/`（詳見 [`cloudrun/README.md`](./cloudrun/README.md)）。
-- **適用情境**：需要後端 API（FastAPI / Express）、安全保存 API Key、資料庫連線，或展示 LLM / RAG / AI Agent 等容器化服務。
-- **串接方式**：部署至 Cloud Run 取得服務網址（或綁定自訂網域）後，於根目錄 `index.html` 加上連結即可由個人主站統一導流。
+### 入口頁跨網域連結原則
 
----
-
-## 本機預覽
-
-直接以瀏覽器開啟 `index.html` 即可檢視靜態主站；若要使用 Vite 開發伺服器預覽：
-
-```bash
-npm install
-npm run dev
-```
+在 `index.html` 連向 `apps/` 底下的互動作品時，一律填寫完整網址 `https://ryanai.ai.studio/apps/<name>/`，確保訪客無論從 `yenstdi.github.io` 或 `ryanai.ai.studio` 進入都能無縫開啟。
