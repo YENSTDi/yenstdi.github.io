@@ -155,11 +155,11 @@
       background: var(--bg);
       color: var(--ink);
       border-bottom: 1px solid var(--line);
-      padding: clamp(48px, 6.5vw, 88px) var(--container) clamp(56px, 7vw, 96px);
+      padding: clamp(28px, 3vw, 44px) var(--container) clamp(40px, 5vw, 64px);
       display: grid;
-      grid-template-columns: 1.08fr 1fr;
-      gap: clamp(32px, 5vw, 72px);
-      align-items: center;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 28px clamp(32px, 5vw, 72px);
+      align-items: end;
     }
     .kicker {
       font-size: 13.5px;
@@ -169,7 +169,7 @@
       margin-bottom: 14px;
     }
     h1 {
-      font-size: clamp(48px, 6.4vw, 80px);
+      font-size: clamp(48px, 5.4vw, 72px);
       font-weight: 900;
       line-height: 1.04;
       letter-spacing: -0.025em;
@@ -184,8 +184,7 @@
     }
     .lead {
       font-size: clamp(17px, 1.55vw, 20px);
-      margin-top: 24px;
-      max-width: 30em;
+      max-width: 32em;
       color: var(--ink);
     }
     .now {
@@ -198,7 +197,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 32px;
+      margin-top: 18px;
     }
     .cta-row a {
       display: inline-flex;
@@ -294,6 +293,55 @@
     }
     .arch-caption strong { color: var(--mint); font-weight: 700; }
 
+    /* Mind map */
+    .mind {
+      grid-column: 1 / -1;
+      background: var(--blueprint-bg);
+      border: 1px solid var(--blueprint-line);
+      border-radius: 12px;
+      padding: 16px 22px 16px;
+      color: #f2f4f8;
+    }
+    .mind-map { position: relative; height: 452px; }
+    .mind-map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .mind-map path { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.6; }
+    .mind-map path.on { stroke: var(--mint); stroke-width: 2.4; }
+    .mind-map button {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      padding: 5px 12px;
+      border: 1.4px solid rgba(255, 255, 255, 0.24);
+      border-radius: 7px;
+      background: #1a1e2a;
+      color: #f2f4f8;
+      font: 600 15px/1.3 var(--sans);
+      text-align: left;
+      cursor: pointer;
+    }
+    .mind-map button small { display: block; font-size: 13px; font-weight: 400; color: #a3adbd; }
+    .mind-map button i { flex: none; font: 600 17px/1 var(--mono); color: var(--mint); }
+    .mind-map button:hover, .mind-map button.on { border-color: var(--mint); }
+    .mind-map button.on { background: #17342f; }
+    .mind-map button.root { background: var(--mint); border-color: var(--mint); color: #0b0d12; font-size: 19px; font-weight: 800; }
+    .mind-map button.root small, .mind-map button.root i { color: #12352a; }
+    .mind-map button.leaf { background: none; border-color: rgba(255, 255, 255, 0.15); font-weight: 500; }
+    .mind-map button.leaf.on { background: #17342f; border-color: var(--mint); }
+    .mind-map button:focus-visible { outline-color: #ffffff; }
+    .mind-map.wide button { position: absolute; }
+    .mind-map.wide button.new { animation: node-in 260ms ease-out backwards; }
+    .mind-map.wide path.new { animation: line-in 260ms ease-out backwards; }
+    @keyframes node-in { from { opacity: 0; transform: translateX(-18px); } }
+    @keyframes line-in { from { opacity: 0; } }
+    .mind-map.tree { height: auto; }
+    .mind-map.tree .arch-caption { margin: 8px 4px; padding: 0; border: 0; min-height: 0; }
+    .mind-map.tree button { width: 100%; }
+    .mind-map.tree ul { margin: 8px 0 4px 10px; padding-left: 14px; border-left: 2px solid rgba(52, 211, 153, 0.5); }
+    .mind-map.tree li + li { margin-top: 8px; }
+
     /* Quantitative Highlights Strip */
     .metrics-strip {
       background: var(--surface);
@@ -346,6 +394,17 @@
     h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
 
     /* Representative Projects */
+    .feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px clamp(32px, 5vw, 72px);
+      align-items: center;
+      border-top: 1.5px solid var(--ink);
+      padding: 28px 0 48px;
+    }
+    .feature h3 { font-size: clamp(22px, 2.2vw, 28px); }
+    .feature .by { color: var(--mute); font-size: 13.5px; margin-top: 6px; font-weight: 500; }
+    .feature .desc { margin-top: 12px; }
     .work {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -575,24 +634,29 @@
 
     @media (max-width: 900px) {
       .topnav { display: none; }
-      header.hero, .work, .repo, .two, .job, .more-body { grid-template-columns: minmax(0, 1fr); }
+      header.hero, .feature, .work, .repo, .two, .job, .more-body { grid-template-columns: minmax(0, 1fr); }
       .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .arch-figure { max-width: 520px; }
       dl > div { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 520px) {
+      .arch-figure { padding: 14px 10px; }
+      .mind { padding: 14px 12px; }
+      .arch-caption { margin-inline: 6px; }
+      .arch-figure svg { font-size: 20px; }
+      .arch-figure svg .s { font-size: 17px; }
       .metrics-strip { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     }
     @media print {
       :root, :root[data-theme] { color-scheme: light; }
-      .topbar, .arch-figure, .metrics-strip, .more summary, footer a[href="#top"] { display: none; }
+      .topbar, .arch-figure, .mind, .metrics-strip, .more summary, footer a[href="#top"] { display: none; }
       header.hero { display: block; }
       section, header.hero, footer { padding: 18px 0; }
       .job { break-inside: auto; }
       .more-body > div, .work article { break-inside: avoid; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .arch-figure svg path { animation: none; }
+      .arch-figure svg path, .mind-map.wide button.new, .mind-map.wide path.new { animation: none; }
       html { scroll-behavior: auto; }
       .cta-row a, .repo a { transition: none; }
     }
@@ -617,6 +681,8 @@
     <div>
       <p class="kicker">AI 工程師 · 華電聯網 研發副理</p>
       <h1>顏碩均<small>Ryan Yen</small></h1>
+    </div>
+    <div>
       <p class="lead">專注把 LLM 應用做到正式上線：RAG、AI Agent，以及背後的 AWS 雲端架構。</p>
       <p class="now">目前在華電聯網擔任研發副理，主導政府機關智慧維運平台與 AI 維運模組研發。</p>
       <div class="cta-row" role="navigation" aria-label="個人連結">
@@ -626,49 +692,10 @@
       </div>
     </div>
 
-    <figure class="arch-figure">
-      <svg viewBox="0 0 460 440" role="img" aria-label="AI 小精靈平台架構：求職者端與企業端經由 API Gateway、ALB、Lambda 進入 LLM Agent，再使用 OpenSearch 向量檢索與 MCP">
-        <path d="M110 74V118M350 74V118M230 182V226M230 304V336H110V362M230 336H350V362" />
-
-        <g class="node-group" tabindex="0" role="button" data-title="求職者端" data-note="提供自然語言找職缺、履歷健檢與個人化職涯規劃互動介面。">
-          <rect class="node-box" x="10" y="10" width="200" height="64" />
-          <text x="110" y="37">求職者端</text>
-          <text class="s" x="110" y="60">找職缺、職涯規劃</text>
-        </g>
-
-        <g class="node-group" tabindex="0" role="button" data-title="企業端" data-note="協助企業 HR 透過對話式條件精準搜尋與媒合潛在候選人。">
-          <rect class="node-box" x="250" y="10" width="200" height="64" />
-          <text x="350" y="37">企業端</text>
-          <text class="s" x="350" y="60">人才搜尋與配對</text>
-        </g>
-
-        <g class="node-group" tabindex="0" role="button" data-title="AWS 雲端入口層" data-note="以 API Gateway、ALB 與 Lambda 建構高可用多租戶架構，彈性承載尖峰流量。">
-          <rect class="node-box" x="10" y="118" width="440" height="64" />
-          <text x="230" y="145">API Gateway、ALB、Lambda</text>
-          <text class="s" x="230" y="168">多租戶 AWS 雲端架構</text>
-        </g>
-
-        <g class="node-group is-active" tabindex="0" role="button" data-title="LLM Agent 核心" data-note="負責多輪對話狀態管理、意圖判斷與工具呼叫排程，串接檢索與外部服務。">
-          <rect class="node-box accent" x="70" y="226" width="320" height="78" />
-          <text class="d" x="230" y="260" font-size="22">LLM Agent</text>
-          <text class="d s" x="230" y="285">多輪對話與知識庫問答</text>
-        </g>
-
-        <g class="node-group" tabindex="0" role="button" data-title="OpenSearch 向量檢索" data-note="結合語意向量與關鍵字混合檢索（RAG），精準召回職缺與企業知識文件。">
-          <rect class="node-box" x="10" y="362" width="200" height="68" />
-          <text x="110" y="391">OpenSearch</text>
-          <text class="s" x="110" y="414">RAG 向量檢索</text>
-        </g>
-
-        <g class="node-group" tabindex="0" role="button" data-title="MCP 工具協定" data-note="以 Model Context Protocol 標準化串接內部 API、查詢工具與業務服務。">
-          <rect class="node-box" x="250" y="362" width="200" height="68" />
-          <text x="350" y="391">MCP</text>
-          <text class="s" x="350" y="414">連接工具與服務</text>
-        </g>
-      </svg>
-      <figcaption class="arch-caption" id="archCaption">
-        <strong>AI 小精靈 Chatbot SaaS 平台</strong>：每日服務逾 1,000 名活躍用戶（點擊或懸停各節點可查看架構職責）。
-      </figcaption>
+    <figure class="mind" aria-label="顏碩均的心智圖，點擊節點展開下一層">
+      <div class="mind-map" id="mindMap"></div>
+      <div class="arch-caption" id="mindNote" aria-live="polite"></div>
+      <noscript>完整經歷、技術與證照都在下方各段落。</noscript>
     </figure>
   </header>
 
@@ -699,6 +726,61 @@
         <h2>代表專案</h2>
         <span class="sec-note">從模型設計到生產環境上線的系統實作</span>
       </div>
+      <article class="feature">
+        <div>
+          <h3>AI 小精靈 Chatbot SaaS 平台</h3>
+          <p class="by">1111 人力銀行</p>
+          <p class="desc">求職者用聊天找職缺、問職涯，企業用聊天找人才。以 AWS 雲端架構支援多租戶，整合 RAG 向量檢索與 MCP。</p>
+          <div class="big-stat">
+            <strong class="big">1,000+</strong>
+            <span>每日活躍用戶</span>
+          </div>
+        </div>
+      <figure class="arch-figure">
+        <svg viewBox="0 0 460 440" role="img" aria-label="AI 小精靈平台架構：求職者端與企業端經由 API Gateway、ALB、Lambda 進入 LLM Agent，再使用 OpenSearch 向量檢索與 MCP">
+          <path d="M110 74V118M350 74V118M230 182V226M230 304V336H110V362M230 336H350V362" />
+
+          <g class="node-group" tabindex="0" role="button" data-title="求職者端" data-note="提供自然語言找職缺、履歷健檢與個人化職涯規劃互動介面。">
+            <rect class="node-box" x="10" y="10" width="200" height="64" />
+            <text x="110" y="37">求職者端</text>
+            <text class="s" x="110" y="60">找職缺、職涯規劃</text>
+          </g>
+
+          <g class="node-group" tabindex="0" role="button" data-title="企業端" data-note="協助企業 HR 透過對話式條件精準搜尋與媒合潛在候選人。">
+            <rect class="node-box" x="250" y="10" width="200" height="64" />
+            <text x="350" y="37">企業端</text>
+            <text class="s" x="350" y="60">人才搜尋與配對</text>
+          </g>
+
+          <g class="node-group" tabindex="0" role="button" data-title="AWS 雲端入口層" data-note="以 API Gateway、ALB 與 Lambda 建構高可用多租戶架構，彈性承載尖峰流量。">
+            <rect class="node-box" x="10" y="118" width="440" height="64" />
+            <text x="230" y="145">API Gateway、ALB、Lambda</text>
+            <text class="s" x="230" y="168">多租戶 AWS 雲端架構</text>
+          </g>
+
+          <g class="node-group is-active" tabindex="0" role="button" data-title="LLM Agent 核心" data-note="負責多輪對話狀態管理、意圖判斷與工具呼叫排程，串接檢索與外部服務。">
+            <rect class="node-box accent" x="70" y="226" width="320" height="78" />
+            <text class="d" x="230" y="260" font-size="22">LLM Agent</text>
+            <text class="d s" x="230" y="285">多輪對話與知識庫問答</text>
+          </g>
+
+          <g class="node-group" tabindex="0" role="button" data-title="OpenSearch 向量檢索" data-note="結合語意向量與關鍵字混合檢索（RAG），精準召回職缺與企業知識文件。">
+            <rect class="node-box" x="10" y="362" width="200" height="68" />
+            <text x="110" y="391">OpenSearch</text>
+            <text class="s" x="110" y="414">RAG 向量檢索</text>
+          </g>
+
+          <g class="node-group" tabindex="0" role="button" data-title="MCP 工具協定" data-note="以 Model Context Protocol 標準化串接內部 API、查詢工具與業務服務。">
+            <rect class="node-box" x="250" y="362" width="200" height="68" />
+            <text x="350" y="391">MCP</text>
+            <text class="s" x="350" y="414">連接工具與服務</text>
+          </g>
+        </svg>
+        <figcaption class="arch-caption">
+          <strong>AI 小精靈 Chatbot SaaS 平台</strong>：每日服務逾 1,000 名活躍用戶（點擊或懸停各節點可查看架構職責）。
+        </figcaption>
+      </figure>
+      </article>
       <div class="work">
         <article>
           <h3>智慧維運平台與 AI 維運模組</h3>
@@ -1059,8 +1141,9 @@
       });
 
       // 2. Interactive architecture diagram node inspection
-      var nodes = document.querySelectorAll('.arch-figure .node-group');
-      var caption = document.getElementById('archCaption');
+      document.querySelectorAll('.arch-figure').forEach(function (figure) {
+      var nodes = figure.querySelectorAll('.node-group');
+      var caption = figure.querySelector('.arch-caption');
       function selectNode(node) {
         nodes.forEach(function (n) { n.classList.remove('is-active'); });
         node.classList.add('is-active');
@@ -1082,6 +1165,174 @@
           }
         });
       });
+      });
+
+      // 3. Mind map：[標題, 副標, 說明, 子節點]，一次只展開一條路徑
+      var TREE = ['顏碩均', 'AI 工程師', '點任一節點往後展開；再點一次收合。', [
+        ['工作經歷', '', '2022 年至今，從 NLP、Chatbot 平台做到 AI 維運。', [
+          ['華電聯網', '研發副理 · 2026 至今', '加值應用技術部，政府機關專案的平台與 AI 模組研發。', [
+            ['智慧維運平台', '', '政府機關專案，負責維運台前後端與系統架構。', [['日誌查詢'], ['資料備份與驗證'], ['使用者權限'], ['Kafka、Elasticsearch', '', '串接 Kafka、Elasticsearch、資料庫、API 與知識庫。']]],
+            ['AI 維運模組', '', '協助維運人員看懂告警，也能用自然語言查日誌。', [['Agent 工作流'], ['RAG 知識庫'], ['告警分析'], ['自然語言日誌查詢'], ['模型評估', '', '評估雲端與地端模型。']]],
+            ['資安根因分析助理', '', '政府機關專案，已在客戶現場安裝上線。', [['FastAPI'], ['LangGraph'], ['地端模型'], ['現場安裝上線', '', '完成客戶現場安裝，並撰寫安裝與操作手冊。']]]
+          ]],
+          ['1111 人力銀行', 'NLP 工程師 · 2022–2026', '建置 Chatbot SaaS 平台，並負責履歷、職缺與推薦相關的 AI 服務。', [
+            ['AI 小精靈', '', 'Chatbot SaaS 平台：求職者找職缺、企業找人才，共用同一套多租戶雲端架構。', [['API Gateway、ALB、Lambda', '', '服務入口與運算，建置 CI/CD，支援多租戶。'], ['LLM Agent', '', '多輪對話，並判斷要檢索知識還是使用工具。'], ['OpenSearch', '', '以向量檢索支援 RAG 知識庫問答。'], ['MCP', '', '連接工具與服務。'], ['每日逾 1,000 名用戶']]],
+            ['PDF 履歷解析', '', '把各種排版的履歷轉成結構化欄位。', [['OCR'], ['LLM 欄位擷取'], ['資料驗證'], ['正確率 95%', '', '每月處理逾 1,000 份履歷。']]],
+            ['職缺自動匯入', '', '不限來源網站，不需逐站客製解析規則。', [['Playwright', '', '渲染動態網頁並讀取內容。'], ['LLM 欄位對應']]],
+            ['自傳魔法師', '', '依求職者的履歷背景，產出客製化自傳。', [['Prompt 模板'], ['Chain-of-Thought'], ['每日數百名使用者']]],
+            ['職類推薦引擎', '', '用語意相似度，推薦匹配的職類與職缺。', [['Sentence-Transformers'], ['向量相似度搜尋']]],
+            ['職缺搜尋優化', '', '辨識查詢中的薪資、職務、休假、技能與證照。', [['NER 模型'], ['對應搜尋參數']]],
+            ['AWS 上雲與輔導', '', '協助團隊將服務遷移至 AWS，並提供架構建議。', [['ALB + ECS'], ['API Gateway + Lambda'], ['Terraform'], ['Glue、S3、Athena', '', '建立 ETL 流程。']]]
+          ]],
+          ['天賦人工智慧', '兼職 · 2024–2025', '企業級 Chatbot 基礎設施與 Agent 架構。', [
+            ['多機器人協作', '', '以 LangGraph Swarm 依需求自動分派給專長不同的機器人。', [['客服機器人'], ['銷售機器人'], ['留學顧問機器人']]],
+            ['多租戶 RAG', '', '各客戶的知識庫獨立管理、彼此隔離。', [['知識庫隔離'], ['Rerank']]],
+            ['學程推薦', '', '結合用戶背景進行課程匹配。', [['背景匹配'], ['AI Agent']]]
+          ]],
+          ['接案', '2022–2023', '獨立完成的 NLP 模型專案，成果公開在 GitHub。', [
+            ['新聞內容分類', '', '32 類中文文本分類模型。', [['RoBERTa 微調'], ['驗證準確度 98.33%']]],
+            ['專利相似度分析', '', '經案主確認，能找出侵權專利。', [['BERT for Patents'], ['Cosine Similarity']]]
+          ]]
+        ]],
+        ['AWS 雲架構', '', '從架構設計、部署到監控，並持有 Solutions Architect – Associate。', [
+          ['入口與流量', '', '', [['API Gateway'], ['ALB']]],
+          ['運算', '', '', [['Lambda'], ['ECS'], ['Auto Scaling']]],
+          ['AI 與搜尋', '', '', [['SageMaker', '', '訓練與驗證模型。'], ['OpenSearch', '', '向量檢索。']]],
+          ['資料', '', '', [['S3'], ['Glue'], ['Athena']]],
+          ['網路與權限', '', '', [['VPC'], ['Security Group'], ['IAM']]],
+          ['部署與監控', '', '', [['Terraform'], ['AWS CDK'], ['CodePipeline'], ['CloudWatch']]]
+        ]],
+        ['技術能力', '', '以 LLM 應用為主，涵蓋模型訓練到後端部署。', [
+          ['LLM 應用', '', '', [['RAG、Rerank'], ['AI Agent、MCP'], ['LangChain、LangGraph'], ['Prompt Engineering']]],
+          ['模型訓練', '', '', [['SFT'], ['DPO'], ['PyTorch、Hugging Face']]],
+          ['機器學習', '', '', [['NER'], ['Text Classification'], ['Recommendation Systems'], ['OCR、Image Recognition'], ['Time Series Analysis']]],
+          ['後端與資料', '', '', [['Python、FastAPI、Django'], ['PostgreSQL、MSSQL'], ['MongoDB、Redis'], ['Kafka、Elasticsearch']]],
+          ['AI 開發工具', '', '', [['Claude Code', '主力'], ['Antigravity'], ['Codex']]]
+        ]],
+        ['證照', '', 'AWS 原廠認證，可在 Credly 查看。', [['Solutions Architect – Associate'], ['AI Practitioner', '含 Early Adopter'], ['Cloud Practitioner']]],
+        ['學歷與分享', '', '', [
+          ['資訊管理碩士', '國立臺北護理健康大學', '論文：基於小樣本數據建立標註模型－以社群貼文為例。'],
+          ['資訊管理學士', '國立臺北護理健康大學'],
+          ['AWS Summit 台灣', '2025', '案例分享講師。'],
+          ['AWS GenAI Day', '2024', '案例分享講師。']
+        ]]
+      ]];
+      var mapEl = document.getElementById('mindMap');
+      var noteEl = document.getElementById('mindNote');
+      var path = [0]; // 每層選到第幾個子節點
+      function chain() {
+        var list = [TREE];
+        path.forEach(function (i) { list.push(list[list.length - 1][3][i]); });
+        return list;
+      }
+      function toggle(level, i) { // level 0 是中心點
+        if (level === 0) path = [];
+        else if (path[level - 1] === i) path = path.slice(0, level - 1);
+        else path = path.slice(0, level - 1).concat(i);
+        draw(level);
+        var again = mapEl.querySelector('[data-k="' + level + '-' + i + '"]');
+        if (again) again.focus({ preventScroll: true });
+      }
+      function make(node, level, i) {
+        var b = document.createElement('button');
+        var kids = node[3];
+        var on = level === 0 || path[level - 1] === i;
+        b.type = 'button';
+        b.className = (level === 0 ? 'root' : kids ? '' : 'leaf') + (on ? ' on' : '');
+        b.dataset.k = level + '-' + i;
+        var t = document.createElement('span');
+        t.textContent = node[0];
+        if (node[1]) { var sub = document.createElement('small'); sub.textContent = node[1]; t.appendChild(sub); }
+        b.appendChild(t);
+        if (kids && level) {
+          var open = document.createElement('i');
+          open.textContent = on ? '−' : '+';
+          open.setAttribute('aria-hidden', 'true');
+          b.appendChild(open);
+        }
+        if (kids) b.setAttribute('aria-expanded', String(on));
+        b.addEventListener('click', function () { toggle(level, i); });
+        return b;
+      }
+      function draw(from) {
+        var list = chain();
+        var wide = mapEl.clientWidth >= 820;
+        mapEl.className = 'mind-map ' + (wide ? 'wide' : 'tree');
+        mapEl.textContent = '';
+        mapEl.after(noteEl);
+        if (wide) drawWide(list, from); else drawTree(TREE, 0, 0, mapEl);
+        var last = list[list.length - 1];
+        noteEl.textContent = '';
+        var s = document.createElement('strong');
+        s.textContent = list.length > 1 ? list.slice(1).map(function (n) { return n[0]; }).join(' › ') : last[0];
+        noteEl.appendChild(s);
+        if (last[2]) noteEl.appendChild(document.createTextNode('：' + last[2]));
+      }
+      function drawWide(list, from) {
+        var W = mapEl.clientWidth, H = mapEl.clientHeight, gap = W > 1000 ? 46 : 32;
+        var rootW = W > 1000 ? 138 : 124;
+        var w = (W - rootW - gap * 4) / 4;
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('aria-hidden', 'true');
+        mapEl.appendChild(svg);
+        var root = make(TREE, 0, 0);
+        root.style.cssText = 'left:0;width:' + rootW + 'px;height:76px;top:' + (H / 2 - 38) + 'px';
+        mapEl.appendChild(root);
+        var px = rootW, py = H / 2;
+        list.forEach(function (node, d) {
+          var kids = node[3];
+          if (!kids) return;
+          var level = d + 1, x = rootW + gap + d * (w + gap);
+          var els = kids.map(function (k, i) {
+            var b = make(k, level, i);
+            b.style.left = x + 'px';
+            b.style.width = w + 'px';
+            mapEl.appendChild(b);
+            return b;
+          });
+          var hs = els.map(function (b) { return b.offsetHeight; });
+          var sum = hs.reduce(function (a, c) { return a + c; }, 0);
+          var g = Math.min(14, (H - sum) / Math.max(1, els.length - 1));
+          var total = sum + g * (els.length - 1);
+          // 盡量對齊上一層選到的節點，超出邊界時往內推
+          var y = Math.max(0, Math.min(H - total, py - total / 2));
+          var nx = px, ny = py;
+          els.forEach(function (b, i) {
+            var cy = y + hs[i] / 2, on = path[d] === i, fresh = from !== undefined && d >= from;
+            b.style.top = y + 'px';
+            if (fresh) { b.classList.add('new'); b.style.animationDelay = i * 28 + 'ms'; }
+            var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            var m = (px + x) / 2;
+            p.setAttribute('d', 'M' + px + ' ' + py + 'C' + m + ' ' + py + ' ' + m + ' ' + cy + ' ' + x + ' ' + cy);
+            p.setAttribute('class', (on ? 'on' : '') + (fresh ? ' new' : ''));
+            svg.appendChild(p);
+            if (on) { nx = x + w; ny = cy; svg.appendChild(p); }
+            y += hs[i] + g;
+          });
+          px = nx; py = ny;
+        });
+      }
+      function drawTree(node, level, i, box) {
+        box.appendChild(make(node, level, i));
+        // 窄螢幕把說明放在目前節點正下方
+        var here = level === path.length && (level === 0 || path[level - 1] === i);
+        if (here && node[2]) box.appendChild(noteEl);
+        var open = node[3] && (level === 0 || path[level - 1] === i);
+        if (!open) return;
+        var ul = document.createElement('ul');
+        node[3].forEach(function (k, n) {
+          var li = document.createElement('li');
+          drawTree(k, level + 1, n, li);
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      }
+      draw();
+      var lastW = mapEl.clientWidth;
+      window.addEventListener('resize', function () {
+        if (mapEl.clientWidth !== lastW) { lastW = mapEl.clientWidth; draw(); }
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { draw(); });
     })();
   </script>
 </body>
