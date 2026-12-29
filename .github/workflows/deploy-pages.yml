@@ -31,6 +31,7 @@ jobs:
           cp index.html _site/
           [ -f favicon.ico ] && cp favicon.ico _site/ || true
           [ -f public/favicon.ico ] && cp public/favicon.ico _site/ || true
+          [ -d demos ] && cp -r demos _site/demos || true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

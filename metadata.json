@@ -1,6 +1,6 @@
 {
-  "name": "ML VisLab 機器學習可視化實驗室",
-  "description": "互動式機器學習演算法可視化平台，即時探索神經網路決策邊界、梯度下降損失地形、K-Means 分群與多項式迴歸偏差變異權衡。",
+  "name": "顏碩均 Ryan Yen｜AI 工程師",
+  "description": "顏碩均，AI 工程師，華電聯網研發副理。專注把 LLM 應用做到正式上線：RAG、AI Agent 與 AWS 雲端架構。",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
