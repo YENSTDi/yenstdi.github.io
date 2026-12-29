@@ -452,6 +452,32 @@
       background: var(--accent);
     }
 
+    /* Expandable résumé details */
+    .more { grid-column: 1 / -1; margin-top: 10px; }
+    .more summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      color: var(--accent);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+    .more summary::-webkit-details-marker { display: none; }
+    .more summary::before { content: "+"; font: 600 17px/1 var(--mono); }
+    .more[open] summary::before { content: "−"; }
+    .more summary:hover { color: var(--accent-hover); }
+    .more-body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px 44px;
+      padding: 14px 0 8px;
+    }
+    .more h4 { margin: 0 0 8px; font-size: 15.5px; line-height: 1.4; }
+    .more-body li { font-size: 15px; }
+
     /* Open Source Repo Cards */
     .repo {
       display: grid;
@@ -549,13 +575,21 @@
 
     @media (max-width: 900px) {
       .topnav { display: none; }
-      header.hero, .work, .repo, .two, .job { grid-template-columns: minmax(0, 1fr); }
+      header.hero, .work, .repo, .two, .job, .more-body { grid-template-columns: minmax(0, 1fr); }
       .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .arch-figure { max-width: 520px; }
       dl > div { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 520px) {
       .metrics-strip { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    }
+    @media print {
+      :root, :root[data-theme] { color-scheme: light; }
+      .topbar, .arch-figure, .metrics-strip, .more summary, footer a[href="#top"] { display: none; }
+      header.hero { display: block; }
+      section, header.hero, footer { padding: 18px 0; }
+      .job { break-inside: auto; }
+      .more-body > div, .work article { break-inside: avoid; }
     }
     @media (prefers-reduced-motion: reduce) {
       .arch-figure svg path { animation: none; }
@@ -586,7 +620,7 @@
       <p class="lead">專注把 LLM 應用做到正式上線：RAG、AI Agent，以及背後的 AWS 雲端架構。</p>
       <p class="now">目前在華電聯網擔任研發副理，主導政府機關智慧維運平台與 AI 維運模組研發。</p>
       <div class="cta-row" role="navigation" aria-label="個人連結">
-        <a class="primary" href="https://github.com/YENSTDi/resume" target="_blank" rel="noopener noreferrer">完整履歷 ↗</a>
+        <a class="primary" href="#experience">完整履歷 ↓</a>
         <a href="https://github.com/YENSTDi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/shou-chun-yen/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
@@ -716,8 +750,8 @@
     <!-- Experience -->
     <section class="zone" id="experience">
       <div class="sec-head">
-        <h2>經歷</h2>
-        <span class="sec-note num">2022/08 — 至今</span>
+        <h2>完整經歷</h2>
+        <span class="sec-note num">2022 — 至今</span>
       </div>
       <div class="years" aria-hidden="true">
         <span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span>
@@ -727,11 +761,13 @@
         <div class="bar"><i style="margin-left:83.3%;width:16.7%"></i></div>
         <div>
           <h3>研發副理</h3>
-          <p class="period">華電聯網 · <span class="num">2026/03</span> 至今</p>
+          <p class="period">華電聯網股份有限公司，加值應用技術部 · <span class="num">2026/03</span> 至今</p>
         </div>
         <ul>
-          <li>主導智慧維運平台的前後端與系統架構設計</li>
-          <li>開發 AI 維運模組，評估與導入雲端及地端語言模型</li>
+          <li>智慧維運平台（政府機關）：開發維運台前後端與系統架構，涵蓋日誌查詢、資料備份與驗證、使用者權限</li>
+          <li>AI 維運模組：建置 Agent 工作流、RAG 知識庫、告警分析與自然語言日誌查詢，並評估雲端與地端模型</li>
+          <li>資安根因分析助理（政府機關）：以 FastAPI、LangGraph 與地端模型開發，完成客戶現場安裝上線，並撰寫安裝與操作手冊</li>
+          <li>系統整合：串接 Kafka、Elasticsearch、資料庫、API 與知識庫</li>
         </ul>
       </div>
 
@@ -739,24 +775,152 @@
         <div class="bar"><i style="margin-left:48.3%;width:21.7%"></i></div>
         <div>
           <h3>AI 工程師（兼職）</h3>
-          <p class="period">天賦人工智慧 · <span class="num">2024/06</span> — <span class="num">2025/06</span></p>
+          <p class="period">天賦人工智慧股份有限公司 · <span class="num">2024/06</span> — <span class="num">2025/06</span></p>
         </div>
         <ul>
           <li>以 LangGraph Swarm 打造多機器人協作系統</li>
           <li>設計多租戶 RAG 隔離架構與學程推薦模組</li>
         </ul>
+        <details class="more">
+          <summary>查看 4 項工作內容</summary>
+          <div class="more-body">
+            <div>
+              <h4>AI Chatbot 基礎設施與 Agent 架構</h4>
+              <ul>
+                <li>建立企業級 Chatbot 基礎設施，設計可擴展的 Agent 架構，整合 RAG 與 Rerank</li>
+                <li>以 LangGraph 開發流程化機器人，自動處理固定業務流程</li>
+              </ul>
+            </div>
+            <div>
+              <h4>多機器人系統（LangGraph Swarm）</h4>
+              <ul>
+                <li>客服機器人處理一般諮詢，銷售機器人協助課程推薦與轉換，留學顧問機器人提供海外升學諮詢</li>
+                <li>依用戶需求自動分派至最適合的機器人</li>
+              </ul>
+            </div>
+            <div>
+              <h4>多租戶 RAG 系統</h4>
+              <ul>
+                <li>各客戶的知識庫獨立管理、彼此隔離，確保資料安全與隱私</li>
+                <li>提供彈性的知識庫配置，配合不同企業客戶的需求</li>
+              </ul>
+            </div>
+            <div>
+              <h4>學程推薦系統</h4>
+              <ul>
+                <li>結合用戶背景進行課程匹配，並整合 AI Agent</li>
+              </ul>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="job">
         <div class="bar"><i style="margin-left:11.7%;width:73.3%"></i></div>
         <div>
           <h3>NLP 工程師</h3>
-          <p class="period">1111 人力銀行 · <span class="num">2022/08</span> — <span class="num">2026/03</span></p>
+          <p class="period">全球華人股份有限公司（1111 人力銀行） · <span class="num">2022/08</span> — <span class="num">2026/03</span></p>
         </div>
         <ul>
           <li>建置 Chatbot SaaS 平台「AI 小精靈」與多租戶雲端架構</li>
           <li>負責履歷解析、職缺自動匯入與職類推薦系統</li>
           <li>協助團隊將核心 AI 與後端服務遷移至 AWS</li>
+        </ul>
+        <details class="more">
+          <summary>查看 11 項工作內容</summary>
+          <div class="more-body">
+            <div>
+              <h4>Chatbot SaaS 平台（AI 小精靈）</h4>
+              <ul>
+                <li>規劃 AWS 雲端架構：以 API Gateway、ALB、Lambda 提供服務，建置 CI/CD，並支援多租戶</li>
+                <li>雙軌對話系統：求職者端提供職缺搜尋、活動諮詢、職涯規劃；企業端協助人才搜尋與配對</li>
+                <li>採用 LLM 與 RAG，整合 OpenSearch 向量檢索與 MCP，支援多輪對話與知識庫問答</li>
+                <li>每日服務逾 1,000 名活躍用戶</li>
+              </ul>
+            </div>
+            <div>
+              <h4>PDF 履歷解析</h4>
+              <ul>
+                <li>結合 OCR 與 LLM，擷取學經歷、技能、證照等資訊</li>
+                <li>設計 Prompt 與資料驗證機制，擷取正確率達 95%</li>
+                <li>每月處理逾 1,000 份履歷</li>
+              </ul>
+            </div>
+            <div>
+              <h4>職缺自動匯入</h4>
+              <ul>
+                <li>通用職缺爬蟲，不限來源網站</li>
+                <li>以 Playwright 渲染動態網頁，由 LLM 對應欄位，不需逐站客製</li>
+              </ul>
+            </div>
+            <div>
+              <h4>自傳魔法師（AI 自傳生成）</h4>
+              <ul>
+                <li>分析求職者的履歷背景，產出客製化自傳</li>
+                <li>設計 Prompt 模板與 Chain-of-Thought 流程</li>
+                <li>每日服務數百名使用者</li>
+              </ul>
+            </div>
+            <div>
+              <h4>職類推薦引擎</h4>
+              <ul>
+                <li>以 Sentence-Transformers 對職缺與履歷做語意嵌入</li>
+                <li>透過向量相似度搜尋，推薦匹配的職類與職缺</li>
+              </ul>
+            </div>
+            <div>
+              <h4>職缺搜尋優化</h4>
+              <ul>
+                <li>開發 NER 系統，辨識查詢中的薪資、職務名稱、休假制度、技能、證照</li>
+                <li>自動對應至後台搜尋參數，達成結構化查詢</li>
+              </ul>
+            </div>
+            <div>
+              <h4>職缺工作描述自動生成</h4>
+              <ul>
+                <li>自動產生職缺的工作描述內容</li>
+              </ul>
+            </div>
+            <div>
+              <h4>職缺推薦演算法（顧問）</h4>
+              <ul>
+                <li>以顧問、指導方式參與職缺推薦演算法</li>
+              </ul>
+            </div>
+            <div>
+              <h4>數據平台（Superset）</h4>
+              <ul>
+                <li>串接 PostgreSQL、OpenSearch、S3，設計即時儀表板</li>
+                <li>監控 Chatbot 使用量、PDF 解析成功率、推薦系統效能</li>
+              </ul>
+            </div>
+            <div>
+              <h4>AWS 架構輔導與上雲支援</h4>
+              <ul>
+                <li>協助團隊將服務遷移至 AWS，提供架構設計建議</li>
+                <li>規劃 ALB + ECS 容器化與 API Gateway + Lambda Serverless 部署</li>
+                <li>處理 VPC、Security Group、Route Table 與 IAM 權限</li>
+              </ul>
+            </div>
+            <div>
+              <h4>基礎設施自動化與數據管線</h4>
+              <ul>
+                <li>以 Terraform 自動化部署，標準化環境配置與版本控制</li>
+                <li>整合 AWS Glue、S3、Athena 建立 ETL 流程</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="job">
+        <div>
+          <h3>NLP 工程師（接案）</h3>
+          <p class="period"><span class="num">2022</span> — <span class="num">2023</span></p>
+        </div>
+        <ul>
+          <li>新聞內容分類：32 類中文文本分類模型，驗證準確度 98.33%</li>
+          <li>專利相似度分析：以 BERT for Patents 萃取特徵並比對相似度，經案主確認能找出侵權專利</li>
         </ul>
       </div>
     </section>
@@ -800,11 +964,17 @@
         <span class="sec-note">核心工程與 AI 技術棧</span>
       </div>
       <dl>
-        <div><dt>生成式 AI</dt><dd>RAG、Rerank、Agent、MCP、LangChain、LangGraph</dd></div>
-        <div><dt>機器學習</dt><dd>SFT、DPO、NER、Text Classification、Recommendation Systems、PyTorch、Hugging Face</dd></div>
-        <div><dt>雲端與部署</dt><dd>AWS（ECS、Lambda、SageMaker、OpenSearch）、Terraform、Docker</dd></div>
-        <div><dt>後端與資料</dt><dd>Python、FastAPI、Django、PostgreSQL、Redis、Kafka、Elasticsearch</dd></div>
-        <div><dt>AI 開發工具</dt><dd>Claude Code（主力）、Antigravity、Codex</dd></div>
+        <div><dt>自然語言處理</dt><dd>Named Entity Recognition (NER)、Text Classification、Semantic Analysis、Text Embedding</dd></div>
+        <div><dt>大型語言模型</dt><dd>RAG、Rerank、Agent、MCP、Function Calling、Prompt Engineering、Zero-shot、Few-shot、Chain-of-Thought</dd></div>
+        <div><dt>模型訓練</dt><dd>SFT (Supervised Fine-Tuning)、DPO (Direct Preference Optimization)</dd></div>
+        <div><dt>機器學習應用</dt><dd>Recommendation Systems、Time Series Analysis、Clustering、Classification、Regression、Image Recognition、OCR</dd></div>
+        <div><dt>AI 框架與平台</dt><dd>LangChain、LangGraph（含 Swarm）、Hugging Face、PyTorch、ChatGPT、Claude、Gemini、Amazon Q</dd></div>
+        <div><dt>AWS</dt><dd>ECS、Lambda、SageMaker、Glue、API Gateway、OpenSearch、CloudWatch</dd></div>
+        <div><dt>部署與基礎設施</dt><dd>Terraform、AWS CDK (Python)、Serverless Framework、Docker、CI/CD</dd></div>
+        <div><dt>後端</dt><dd>Python、FastAPI、Django</dd></div>
+        <div><dt>資料庫與串流</dt><dd>PostgreSQL、MSSQL、MongoDB、Redis、Elasticsearch、Kafka</dd></div>
+        <div><dt>資料處理與視覺化</dt><dd>Web Scraping (Playwright)、資料清洗、資料分析、統計分析、Apache Superset</dd></div>
+        <div><dt>AI 開發工具</dt><dd>Claude Code（主力）、Antigravity、Codex、Speckit</dd></div>
       </dl>
     </section>
 
@@ -814,7 +984,7 @@
         <h2>證照</h2>
         <ul>
           <li>AWS Certified Solutions Architect – Associate</li>
-          <li>AWS Certified AI Practitioner</li>
+          <li>AWS Certified AI Practitioner（含 Early Adopter）</li>
           <li>AWS Certified Cloud Practitioner</li>
           <li>
             <a href="https://www.credly.com/users/ryan-yen.ebea7b60" target="_blank" rel="noopener noreferrer">
@@ -822,14 +992,27 @@
             </a>
           </li>
         </ul>
+        <details class="more">
+          <summary>查看 8 門進修課程</summary>
+          <ul class="plain">
+            <li>Practical Data Science with Amazon SageMaker</li>
+            <li>Architecting on AWS</li>
+            <li>Advanced Architecting on AWS</li>
+            <li>Building Data Lakes on AWS</li>
+            <li>Building Batch Data Analytics Solutions on AWS</li>
+            <li>Building Data Analytics Solutions Using Amazon Redshift</li>
+            <li>Building Streaming Data Analytics Solutions on AWS</li>
+            <li>Google Cloud Fundamentals: Core Infrastructure</li>
+          </ul>
+        </details>
       </div>
       <div>
         <h2>分享與學歷</h2>
         <ul>
           <li>2025 AWS Summit 台灣 · 案例分享講師</li>
           <li>2024 AWS GenAI Day · 案例分享講師</li>
-          <li>國立臺北護理健康大學 · 資訊管理碩士</li>
-          <li>國立臺北護理健康大學 · 資訊管理學士</li>
+          <li>國立臺北護理健康大學 · 資訊管理碩士（<span class="num">2019/09</span> — <span class="num">2022/01</span>）<br /><span class="sec-note">論文：基於小樣本數據建立標註模型－以社群貼文為例</span></li>
+          <li>國立臺北護理健康大學 · 資訊管理學士（<span class="num">2015/09</span> — <span class="num">2019/06</span>）</li>
         </ul>
       </div>
     </section>
@@ -839,7 +1022,7 @@
     <b>顏碩均 Ryan Yen</b>
     <a href="https://github.com/YENSTDi" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a href="https://www.linkedin.com/in/shou-chun-yen/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href="https://github.com/YENSTDi/resume" target="_blank" rel="noopener noreferrer">完整履歷</a>
+    <a href="mailto:cglogc53112@gmail.com">Email</a>
     <a href="#top">回到頂部 ↑</a>
   </footer>
 
@@ -863,6 +1046,16 @@
         root.setAttribute('data-theme', next);
         try { localStorage.setItem('ryan-theme', next); } catch (e) {}
         syncLabel();
+      });
+
+      // Expand every résumé detail when printing or saving as PDF
+      var closed = [];
+      window.addEventListener('beforeprint', function () {
+        closed = Array.prototype.slice.call(document.querySelectorAll('details:not([open])'));
+        closed.forEach(function (d) { d.open = true; });
+      });
+      window.addEventListener('afterprint', function () {
+        closed.forEach(function (d) { d.open = false; });
       });
 
       // 2. Interactive architecture diagram node inspection
