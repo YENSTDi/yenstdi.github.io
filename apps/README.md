@@ -25,13 +25,3 @@ apps/
 1. **對應網址**：新增 `apps/<app-name>/index.html` 並於 AI Studio 按 **Publish** 後，網址為：
    `https://ryanai.ai.studio/apps/<app-name>/`
 2. **跨站導流（重要）**：在根目錄 `index.html` 加入作品連結時，統一寫完整的 **`https://ryanai.ai.studio/apps/<app-name>/`** 網址。這樣無論訪客是從 `https://yenstdi.github.io/` 或 `https://ryanai.ai.studio/` 進來，點擊都能正常開啟編譯後的互動應用。
-
----
-
-## 純靜態作品（例外）
-
-不需要編譯的作品（單一 `index.html`，沒有 React）兩個網站都能直接開啟，首頁可以用相對路徑連結。
-
-| 作品 | 說明 |
-| --- | --- |
-| `project-maps/` | 過往 16 個專案的互動架構圖。內容都在 `index.html` 的 `P`（專案）與 `M`（方法說明）兩個常數，新增專案只要多加一筆；網址加上 `#<id>` 可直接開啟該專案。 |

@@ -364,7 +364,6 @@
       font-weight: 500;
     }
     .work p.desc { margin-top: 12px; color: var(--ink); }
-    .map-link { margin-top: 18px; font-size: 14.5px; font-weight: 600; }
     .flow {
       display: flex;
       flex-wrap: wrap;
@@ -586,7 +585,7 @@
     }
     @media print {
       :root, :root[data-theme] { color-scheme: light; }
-      .topbar, .arch-figure, .metrics-strip, .map-link, a.sec-note, .more summary, footer a[href="#top"] { display: none; }
+      .topbar, .arch-figure, .metrics-strip, .more summary, footer a[href="#top"] { display: none; }
       header.hero { display: block; }
       section, header.hero, footer { padding: 18px 0; }
       .job { break-inside: auto; }
@@ -605,7 +604,6 @@
     <a class="brand" href="#top">顏碩均 Ryan Yen</a>
     <nav class="topnav" aria-label="章節導覽">
       <a href="#projects">代表專案</a>
-      <a href="./apps/project-maps/">架構圖</a>
       <a href="#experience">經歷</a>
       <a href="#opensource">公開專案</a>
       <a href="#skills">技術</a>
@@ -699,7 +697,7 @@
     <section id="projects">
       <div class="sec-head">
         <h2>代表專案</h2>
-        <a class="sec-note" href="./apps/project-maps/">看全部 16 個專案的互動架構圖 →</a>
+        <span class="sec-note">從模型設計到生產環境上線的系統實作</span>
       </div>
       <div class="work">
         <article>
@@ -712,7 +710,6 @@
             <li>RAG 知識庫</li>
             <li>分析結果</li>
           </ul>
-          <p class="map-link"><a href="./apps/project-maps/#aiops" aria-label="智慧維運平台與 AI 維運模組的互動架構圖">看互動架構圖 →</a></p>
         </article>
 
         <article>
@@ -724,7 +721,6 @@
             <li>自動分派</li>
             <li>專業機器人</li>
           </ul>
-          <p class="map-link"><a href="./apps/project-maps/#swarm" aria-label="多機器人協作系統的互動架構圖">看互動架構圖 →</a></p>
         </article>
 
         <article>
@@ -735,7 +731,6 @@
             <strong class="big">95%</strong>
             <span>結構化擷取正確率</span>
           </div>
-          <p class="map-link"><a href="./apps/project-maps/#pdf" aria-label="PDF 履歷解析的互動架構圖">看互動架構圖 →</a></p>
         </article>
 
         <article>
@@ -748,7 +743,6 @@
             <li>LLM 欄位對應</li>
             <li>職缺資料</li>
           </ul>
-          <p class="map-link"><a href="./apps/project-maps/#import" aria-label="職缺自動匯入的互動架構圖">看互動架構圖 →</a></p>
         </article>
       </div>
     </section>
